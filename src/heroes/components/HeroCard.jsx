@@ -1,24 +1,26 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 
-const CharactersByHero = ({alter_ego, characters}) =>{
+const CharactersByHero = ({ alter_ego, characters }) => {
   // if (alter_ego === characters) return (<></>);
 
   // return <p className="card-text">{characters}</p>;
 
-  return (alter_ego === characters) ? (<></>) : <p className="card-text">{characters}</p>;
-}
-
+  return alter_ego === characters ? (
+    <></>
+  ) : (
+    <p className="card-text">{characters}</p>
+  );
+};
 
 export const HeroCard = ({
-    id,
-    superhero,
-    publisher,
-    alter_ego,
-    first_appearance,
-    characters,
+  id,
+  superhero,
+  publisher,
+  alter_ego,
+  first_appearance,
+  characters,
 }) => {
-
-  const heroImageUrl = `/heroes/${id}.jpg`
+  const heroImageUrl = `/heroes/${id}.jpg`;
 
   // const charactersByHero = <p className="card-text">{characters}</p>
 
@@ -45,15 +47,11 @@ export const HeroCard = ({
                 <small className="text-muted">{first_appearance}</small>
               </p>
 
-              <Link to={`/hero/${id}`}>
-                Más...
-              </Link>
+              <Link to={`/hero/${id}`}>Más...</Link>
             </div>
           </div>
-
         </div>
       </div>
     </div>
-  )
-}
-
+  );
+};

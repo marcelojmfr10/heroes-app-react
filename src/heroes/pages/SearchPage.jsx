@@ -1,11 +1,10 @@
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import queryString from "query-string";
-import { useForm } from "../../hooks/useForm"
-import { HeroCard } from "../components"
+import { useForm } from "../../hooks/useForm";
+import { HeroCard } from "../components";
 import { getHeroesByName } from "../helpers";
 
 export const SearchPage = () => {
-
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -14,15 +13,15 @@ export const SearchPage = () => {
   // console.log(query);
 
   const [searchParams] = useSearchParams();
-  const busqueda = searchParams.get('q') ? searchParams.get('q') : '';
+  const busqueda = searchParams.get("q") ? searchParams.get("q") : "";
 
   const heroes = getHeroesByName(busqueda);
 
-  const showSearch = (busqueda.length === 0);
-  const showError = (busqueda.length > 0 && heroes.length === 0);
+  const showSearch = busqueda.length === 0;
+  const showError = busqueda.length > 0 && heroes.length === 0;
 
   const { searchText, onInputChange } = useForm({
-    searchText: busqueda
+    searchText: busqueda,
   });
 
   const onSearchSubmit = (e) => {
@@ -31,8 +30,7 @@ export const SearchPage = () => {
     // console.log('desde testing');
 
     navigate(`?q=${searchText}`);
-  }
-
+  };
 
   return (
     <>
@@ -40,14 +38,20 @@ export const SearchPage = () => {
       <hr />
 
       <div className="row">
-
         <div className="col-5">
           <h4>Searching</h4>
           <hr />
 
           <form action="" onSubmit={onSearchSubmit} aria-label="form">
-            <input type="text" placeholder="Search a hero" className="form-control" name="searchText"
-              autoComplete="off" value={searchText} onChange={onInputChange} />
+            <input
+              type="text"
+              placeholder="Search a hero"
+              className="form-control"
+              name="searchText"
+              autoComplete="off"
+              value={searchText}
+              onChange={onInputChange}
+            />
             <button className="btn btn-outline-primary mt-1">Search</button>
           </form>
         </div>
@@ -63,29 +67,27 @@ export const SearchPage = () => {
             </div>)
           } */}
 
-          <div aria-label="searchHero" className="alert alert-primary animate__animated animate__fadeIn"
-            style={{ display: showSearch ? '' : 'none' }}>
-            Search a hero</div>
-
-          <div aria-label="errorHero" className="alert alert-danger animate__animated animate__fadeIn"
-            style={{ display: showError ? '' : 'none' }}>
-            No hero with <b>{searchParams.get('q')}</b>
+          <div
+            aria-label="searchHero"
+            className="alert alert-primary animate__animated animate__fadeIn"
+            style={{ display: showSearch ? "" : "none" }}
+          >
+            Search a hero
           </div>
 
-          {
-            heroes.map(hero => (
-              <HeroCard key={hero.id} {...hero} />
-            ))
-          }
+          <div
+            aria-label="errorHero"
+            className="alert alert-danger animate__animated animate__fadeIn"
+            style={{ display: showError ? "" : "none" }}
+          >
+            No hero with <b>{searchParams.get("q")}</b>
+          </div>
 
-
+          {heroes.map((hero) => (
+            <HeroCard key={hero.id} {...hero} />
+          ))}
         </div>
       </div>
-
-
-
     </>
-  )
-}
-
-
+  );
+};

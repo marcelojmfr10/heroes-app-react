@@ -2,28 +2,22 @@ import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
-
-
 export const LoginPage = () => {
-
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const onLogin = () =>{
+  const onLogin = () => {
+    const lastPath = localStorage.getItem("lastPath") || "/";
+    // console.log(localStorage.getItem('lastPath'));
 
-      const lastPath = localStorage.getItem('lastPath') || '/';
-      // console.log(localStorage.getItem('lastPath'));
+    login("Marcelo Fuentes");
 
-      login('Marcelo Fuentes');
-
-      setTimeout(() => {
-        navigate(lastPath, {
-          replace: true
+    setTimeout(() => {
+      navigate(lastPath, {
+        replace: true,
       });
-      }, 100);
-
-      
-  }
+    }, 100);
+  };
   return (
     <div className="container mt-5">
       <h1>Login</h1>
@@ -33,6 +27,5 @@ export const LoginPage = () => {
         Login
       </button>
     </div>
-  )
-}
-
+  );
+};
