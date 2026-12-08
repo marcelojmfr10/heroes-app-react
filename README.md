@@ -1,12 +1,40 @@
-# React + Vite
+# 07-heroes-spa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA de héroes Marvel/DC con login simulado y rutas privadas.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 18.2.0
+- Vite 6.2.0
+- React Router 7.3.0
+- Jest 29.7.0
 
-## Expanding the ESLint configuration
+## Arquitectura
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Feature-first; sesión en `AuthProvider` (localStorage); datos locales.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/auth/` | Context + reducer de sesión, LoginPage |
+| `src/heroes/` | Páginas, componentes, helpers, datos, rutas |
+| `src/router/` | AppRouter, PrivateRoute, PublicRoute |
+| `src/ui/` | NavBar |
+
+## Puesta en marcha
+
+```bash
+yarn install
+yarn dev
+```
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `yarn dev` | `vite` |
+| `yarn build` | `vite build` |
+| `yarn lint` | `eslint .` |
+| `yarn preview` | `vite preview` |
+| `yarn test` | `jest --watchAll` |
