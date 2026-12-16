@@ -1,9 +1,9 @@
-import { useContext } from "react";
-import { AuthContext } from "../auth/context/AuthContext";
+import type { PropsWithChildren } from "react";
+import { useAuth } from "../auth/context/useAuth";
 import { Navigate, useLocation } from "react-router-dom";
 
-export const PrivateRoute = ({ children }) => {
-  const { logged } = useContext(AuthContext);
+export const PrivateRoute = ({ children }: PropsWithChildren) => {
+  const { logged } = useAuth();
   const { pathname, search } = useLocation();
 
   const lastPath = pathname + search;
