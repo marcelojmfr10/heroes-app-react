@@ -1,12 +1,14 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { AuthContext } from "../../src/auth";
+import { AuthContext, type AuthContextValue } from "../../src/auth";
 import { AppRouter } from "../../src/router/AppRouter";
 
 describe("Pruebas en AppRouter", () => {
   test("Debe de mostrar el login si no está autenticado", () => {
-    const contextValue = {
+    const contextValue: AuthContextValue = {
       logged: false,
+      login: jest.fn(),
+      logout: jest.fn(),
     };
 
     render(
@@ -21,12 +23,14 @@ describe("Pruebas en AppRouter", () => {
   });
 
   test("Debe de mostrar el componente de marvel si está autenticado", () => {
-    const contextValue = {
+    const contextValue: AuthContextValue = {
       logged: true,
       user: {
         id: "abc",
         name: "Jonatan",
       },
+      login: jest.fn(),
+      logout: jest.fn(),
     };
 
     render(

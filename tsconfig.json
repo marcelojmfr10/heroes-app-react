@@ -8,7 +8,6 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "types": ["vite/client", "jest"],
-    "allowJs": true,
     "noEmit": true,
     "skipLibCheck": true,
     "strict": true,
