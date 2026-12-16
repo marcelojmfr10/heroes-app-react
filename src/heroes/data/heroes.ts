@@ -1,4 +1,6 @@
-export const heroes = [
+import type { Hero } from "../types";
+
+export const heroes: Hero[] = [
   {
     id: "dc-batman",
     superhero: "Batman",

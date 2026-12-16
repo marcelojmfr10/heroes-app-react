@@ -1,19 +1,18 @@
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import queryString from "query-string";
+import type { SubmitEvent } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "../../hooks/useForm";
 import { HeroCard } from "../components";
 import { getHeroesByName } from "../helpers";
 
 export const SearchPage = () => {
   const navigate = useNavigate();
-  const location = useLocation();
 
   // no funcionó por la versión de react-router
   // const query = queryString.parse(location.search);
   // console.log(query);
 
   const [searchParams] = useSearchParams();
-  const busqueda = searchParams.get("q") ? searchParams.get("q") : "";
+  const busqueda = searchParams.get("q") ?? "";
 
   const heroes = getHeroesByName(busqueda);
 
@@ -24,7 +23,7 @@ export const SearchPage = () => {
     searchText: busqueda,
   });
 
-  const onSearchSubmit = (e) => {
+  const onSearchSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     // if (searchText.trim().length <= 1) return;
     // console.log('desde testing');
