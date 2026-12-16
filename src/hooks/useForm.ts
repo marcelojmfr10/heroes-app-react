@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 
-export const useForm = (initialForm = {}) => {
+export const useForm = <T extends object>(initialForm: T) => {
   const [formState, setFormState] = useState(initialForm);
-  const onInputChange = ({ target }) => {
+  const onInputChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = target;
     setFormState({
       ...formState,

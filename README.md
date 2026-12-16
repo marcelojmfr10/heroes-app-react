@@ -5,6 +5,7 @@ SPA de héroes Marvel/DC con login simulado y rutas privadas.
 ## Stack
 
 - React 19.3.1
+- TypeScript 6.0.3
 - Vite 6.2.0
 - React Router 7.3.0
 - Jest 29.7.0
@@ -34,7 +35,8 @@ yarn dev
 | Comando | Ejecuta |
 |---|---|
 | `yarn dev` | `vite` |
-| `yarn build` | `vite build` |
+| `yarn build` | `tsc && vite build` |
+| `yarn typecheck` | `tsc` |
 | `yarn lint` | `eslint .` |
 | `yarn preview` | `vite preview` |
 | `yarn test` | `jest --watchAll` |

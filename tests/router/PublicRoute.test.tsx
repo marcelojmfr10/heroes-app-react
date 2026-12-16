@@ -1,12 +1,15 @@
 import { render, screen } from "@testing-library/react";
 import { PublicRoute } from "../../src/router/PublicRoute";
 import { AuthContext } from "../../src/auth/context/AuthContext";
+import type { AuthContextValue } from "../../src/auth/types/auth";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 describe("Pruebas en PublicRoute", () => {
   test("Debe de mostrar el children si no está autenticado", () => {
-    const contextValue = {
+    const contextValue: AuthContextValue = {
       logged: false,
+      login: jest.fn(),
+      logout: jest.fn(),
     };
 
     render(
@@ -21,12 +24,14 @@ describe("Pruebas en PublicRoute", () => {
   });
 
   test("Debe de navegar si está autenticado", () => {
-    const contextValue = {
+    const contextValue: AuthContextValue = {
       logged: true,
       user: {
         name: "Jonatan",
         id: "abc",
       },
+      login: jest.fn(),
+      logout: jest.fn(),
     };
 
     render(

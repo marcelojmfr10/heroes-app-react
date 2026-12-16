@@ -23,17 +23,17 @@ describe("Pruebas en SearchPage", () => {
   });
 
   test("Debe de mostrar a batman y el input con el valor del queryString", () => {
-    const { container } = render(
+    render(
       <MemoryRouter initialEntries={["/search?q=batman"]}>
         <SearchPage />
       </MemoryRouter>,
     );
 
     // screen.debug();
-    const input = screen.getByRole("textbox");
+    const input = screen.getByRole<HTMLInputElement>("textbox");
     expect(input.value).toBe("batman");
 
-    const img = screen.getByRole("img");
+    const img = screen.getByRole<HTMLImageElement>("img");
     expect(img.src).toContain("/heroes/dc-batman.jpg");
 
     const divAlert = screen.getByLabelText("searchHero");
@@ -42,7 +42,7 @@ describe("Pruebas en SearchPage", () => {
   });
 
   test("Debe de mostrar un error si no se encuentra el hero", () => {
-    const { container } = render(
+    render(
       <MemoryRouter initialEntries={["/search?q=batman123"]}>
         <SearchPage />
       </MemoryRouter>,
@@ -58,7 +58,7 @@ describe("Pruebas en SearchPage", () => {
 
   test("Debe de llamar el navigate a la pantalla nueva", () => {
     const inputValue = "superman";
-    const { container } = render(
+    render(
       <MemoryRouter initialEntries={["/search"]}>
         <SearchPage />
       </MemoryRouter>,

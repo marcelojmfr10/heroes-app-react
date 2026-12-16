@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { AuthContext } from "../../../src/auth/context/AuthContext";
-import { MemoryRouter, useNavigate } from "react-router-dom";
+import type { AuthContextValue } from "../../../src/auth/types/auth";
+import { MemoryRouter } from "react-router-dom";
 import { Navbar } from "../../../src/ui/components/NavBar";
 
 const mockedUseNavigate = jest.fn();
@@ -10,13 +11,14 @@ jest.mock("react-router-dom", () => ({
 }));
 
 describe("Pruebas en NavBar", () => {
-  const contextValue = {
+  const contextValue: AuthContextValue = {
     logged: true,
     user: {
       id: "123",
       name: "Marcelo",
     },
     logout: jest.fn(),
+    login: jest.fn(),
   };
 
   beforeEach(() => jest.clearAllMocks());
@@ -34,8 +36,6 @@ describe("Pruebas en NavBar", () => {
   });
 
   test("Debe de llamar el logout y navigate cuando se hace click en el botón", () => {
-    const inputValue = "supermarn";
-
     render(
       <AuthContext.Provider value={contextValue}>
         <MemoryRouter>

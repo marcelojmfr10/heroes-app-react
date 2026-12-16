@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
+import type { Hero } from "../types";
 
-const CharactersByHero = ({ alter_ego, characters }) => {
+const CharactersByHero = ({
+  alter_ego,
+  characters,
+}: Pick<Hero, "alter_ego" | "characters">) => {
   // if (alter_ego === characters) return (<></>);
 
   // return <p className="card-text">{characters}</p>;
@@ -15,11 +19,10 @@ const CharactersByHero = ({ alter_ego, characters }) => {
 export const HeroCard = ({
   id,
   superhero,
-  publisher,
   alter_ego,
   first_appearance,
   characters,
-}) => {
+}: Hero) => {
   const heroImageUrl = `/heroes/${id}.jpg`;
 
   // const charactersByHero = <p className="card-text">{characters}</p>

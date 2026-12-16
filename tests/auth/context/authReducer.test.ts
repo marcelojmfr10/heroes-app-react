@@ -1,4 +1,9 @@
-import { authReducer, types } from "../../../src/auth";
+import {
+  authReducer,
+  types,
+  type AuthAction,
+  type AuthState,
+} from "../../../src/auth";
 
 describe("Pruebas en authReducer", () => {
   test("Debe de retornar el estado por defecto", () => {
@@ -6,7 +11,7 @@ describe("Pruebas en authReducer", () => {
       {
         logged: false,
       },
-      {},
+      {} as AuthAction,
     );
 
     expect(state).toEqual({
@@ -15,7 +20,7 @@ describe("Pruebas en authReducer", () => {
   });
 
   test("(login) Debe de llamar el login y establecer el usuario", () => {
-    const action = {
+    const action: AuthAction = {
       type: types.login,
       payload: {
         name: "Marcelo",
@@ -31,7 +36,7 @@ describe("Pruebas en authReducer", () => {
   });
 
   test("(logout) Debe de borrar el name del usuario y logged en false", () => {
-    const state = {
+    const state: AuthState = {
       logged: true,
       user: {
         id: "123",
@@ -39,7 +44,7 @@ describe("Pruebas en authReducer", () => {
       },
     };
 
-    const action = {
+    const action: AuthAction = {
       type: types.logout,
     };
 
